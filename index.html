@@ -1,6 +1,527 @@
-<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TravelGuide — Твій авіапутівник</title><style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#f1f5f9;color:#0f172a}header{background:#0f172a;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}header strong{font-size:24px}nav a{color:white;margin:0 12px;text-decoration:none}a{color:inherit} .hero{padding:90px 6%;color:white;background:linear-gradient(90deg,#0f172aeF,#164e6380),url('https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1800&q=85') center/cover,#164e63}.hero h1{font-size:clamp(36px,6vw,70px);line-height:1.1;margin:12px 0}.button,button{display:inline-block;background:#2563eb;color:white;border:0;border-radius:10px;padding:12px 20px;text-decoration:none;cursor:pointer;font:inherit}main{max-width:1120px;margin:auto;padding:32px 20px}section{margin-bottom:48px}h2{font-size:30px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.card{background:white;border:1px solid #dbe4ef;border-radius:16px;padding:24px;box-shadow:0 4px 20px #0f172a08}.muted{color:#64748b}.flight{display:flex;justify-content:space-between;align-items:center;gap:10px}.flight b{font-size:30px}.metric{font-size:26px;font-weight:750}.tag{color:#2563eb;font-weight:700}svg{width:100%;height:auto}input{padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}footer{background:#0f172a;color:white;padding:24px;text-align:center}html{scroll-behavior:smooth}.photo{width:100%;height:170px;object-fit:cover;border-radius:10px}#error{color:#b91c1c}@media(max-width:600px){nav a{margin:0 6px}.hero{padding:55px 6%}.card{padding:16px}}
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TravelGuide — Твій авіапутівник</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font: 16px/1.6 system-ui,sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+header {
+    background: #0f172a;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+header strong {
+    font-size: 24px;
+}
+nav a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+}
+a {
+    color: inherit;
+}
+.hero {
+    padding: 90px 6%;
+    color: white;
+    background: linear-gradient(90deg,#0f172aeF,#164e6380),url('https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1800&q=85') center/cover,#164e63;
+}
+.hero h1 {
+    font-size: clamp(36px,6vw,70px);
+    line-height: 1.1;
+    margin: 12px 0;
+}
+.button,button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 20px;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+}
+main {
+    max-width: 1120px;
+    margin: auto;
+    padding: 32px 20px;
+}
+section {
+    margin-bottom: 48px;
+}
+h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 18px;
+}
+.card {
+    background: white;
+    border: 1px solid #dbe4ef;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px #0f172a08;
+}
+.muted {
+    color: #64748b;
+}
+.flight {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.flight b {
+    font-size: 30px;
+}
+.metric {
+    font-size: 26px;
+    font-weight: 750;
+}
+.tag {
+    color: #2563eb;
+    font-weight: 700;
+}
+svg {
+    width: 100%;
+    height: auto;
+}
+input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+}
+footer {
+    background: #0f172a;
+    color: white;
+    padding: 24px;
+    text-align: center;
+}
+html {
+    scroll-behavior: smooth;
+}
+.photo {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+#error {
+    color: #b91c1c;
+}
+@media(max-width:600px) {
+    nav a {
+        margin: 0 6px;
+    }
+    .hero {
+        padding: 55px 6%;
+    }
+    .card {
+        padding: 16px;
+    }
+}
+:root {
+    --ink: #10263b;
+    --accent: #087f83;
+}
+body {
+    background: #f5f7f8;
+    color: var(--ink);
+}
+header {
+    background: #fff;
+    color: var(--ink);
+    padding: 20px 6%;
+    border-bottom: 1px solid #e2e8f0;
+}
+header strong {
+    letter-spacing: -1px;
+}
+nav a {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 650;
+}
+.hero {
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    background: linear-gradient(90deg,#092b40e8,#092b4055),url('https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1800&q=85') center/cover,#164e63;
+}
+.hero h1 {
+    letter-spacing: -3px;
+    max-width: 800px;
+}
+.hero p {
+    font-size: 21px;
+}
+.hero>div {
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.button,button {
+    background: var(--accent);
+    border-radius: 8px;
+    font-weight: 650;
+}
+.button:hover,button:hover {
+    filter: brightness(.9);
+}
+main {
+    max-width: 1200px;
+    padding: 42px 24px;
+}
+section {
+    margin-bottom: 68px;
+    scroll-margin-top: 20px;
+}
+h2 {
+    font-size: clamp(26px,4vw,38px);
+    letter-spacing: -1.2px;
+    margin: 8px 0;
+}
+.tag {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1.4px;
+}
+.card {
+    border: 1px solid #e1e8eb;
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 8px 30px #10263b08;
+}
+.metric {
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+#metrics .card {
+    border-top: 3px solid #087f83;
+}
+#flights .card {
+    position: relative;
+    overflow: hidden;
+}
+#flights .card:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: #183d6b;
+}
+#flights .card:nth-child(2):before {
+    background: #d9a92c;
+}
+.flight {
+    padding: 18px 0;
+    border-top: 1px dashed #d6e0e5;
+    border-bottom: 1px dashed #d6e0e5;
+}
+.flight b {
+    font-size: 36px;
+    letter-spacing: -1px;
+}
+.flight span {
+    font-size: 13px;
+    color: #087f83;
+}
+#connection {
+    background: #e5f3f1;
+    border-radius: 12px;
+    padding: 16px 22px;
+    color: #075e60;
+    font-weight: 650;
+}
+.timeline {
+    display: flex;
+    height: 38px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px 0 8px;
+}
+.timeline span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.timeline span:nth-child(1),.timeline span:nth-child(3) {
+    background: #235779;
+}
+.timeline span:nth-child(2) {
+    background: #087f83;
+}
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13px;
+    color: #64748b;
+}
+.destination-card {
+    overflow: hidden;
+    padding: 0;
+}
+.destination-card .inside {
+    padding: 22px;
+}
+.destination-card .visual {
+    height: 160px;
+    display: grid;
+    place-items: center;
+    font-size: 64px;
+    background: linear-gradient(135deg,#dcebe9,#f1d8b5);
+    color: #235779;
+}
+.destination-card:nth-child(2) .visual {
+    background: linear-gradient(135deg,#c5e0c9,#e6c899);
+}
+.destination-card:nth-child(3) .visual {
+    background: linear-gradient(135deg,#d9c7b6,#e6e1d5);
+}
+.destination-card h3 {
+    margin-top: 0;
+}
+.destination-card a {
+    color: #087f83;
+    font-weight: 650;
+}
+.demo-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+#output {
+    margin: 0;
+    font-size: 14px;
+}
+footer {
+    background: #10263b;
+}
+@media(max-width:650px) {
+    header {
+        gap: 10px;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    nav a {
+        margin: 0;
+    }
+    .hero {
+        min-height: 390px;
+    }
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+    .demo-layout {
+        grid-template-columns: 1fr;
+    }
+    .flight b {
+        font-size: 28px;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .card {
+        padding: 20px;
+    }
+    .destination-card {
+        padding: 0;
+    }
+    .timeline span {
+        font-size: 10px;
+    }
+}
+</style>
+<header><strong>✈ TravelGuide</strong>
+<nav><a href="#route">Маршрут</a><a href="#map">Схема</a><a href="#destination">Барселона</a><a href="#demo">Демонстрація</a>
+</nav>
+</header>
+<div class="hero">
+<div>ТВІЙ АВІАПУТІВНИК · 15.12.2026</div>
+<h1>Відкрий для себе<br>Барселону</h1>
+<p>Варшава — Франкфурт — Барселона</p><a class="button" href="#route">Переглянути маршрут ↓</a>
+</div>
+<main>
+<section id="route"><span class="tag">01 / АВІАПОДОРОЖ</span>
+<h2>Твій авіамаршрут</h2>
+<p class="muted">Вихідні параметри з наданих даних Galileo. Не є актуальним підтвердженням бронювання.</p>
+<div class="grid" id="metrics">
+</div><br>
+<div class="grid" id="flights">
+</div>
+<p id="connection">
+</p>
+<div class="card">
+<h3>Структура часу подорожі</h3>
+<div class="timeline" id="timeline">
+</div>
+<div class="legend">Переліт LO381 · Пересадка FRA · Переліт LH1128</div>
+</div>
+</section>
+<section id="map"><span class="tag">02 / ВІЗУАЛІЗАЦІЯ</span>
+<h2>Схема маршруту</h2>
+<div class="card">
+<svg viewBox="0 0 700 220" role="img" aria-label="Схема маршруту Варшава Франкфурт Барселона"><path d="M90 75 Q220 -5 350 75 Q480 -5 610 75" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 6"/><g fill="#2563eb"><circle cx="90" cy="75" r="9"/><circle cx="350" cy="75" r="9"/><circle cx="610" cy="75" r="9"/></g><g text-anchor="middle" fill="#0f172a" font-size="24" font-weight="bold"><text x="90" y="115">WAW</text><text x="350" y="115">FRA</text><text x="610" y="115">BCN</text></g><g text-anchor="middle" fill="#64748b" font-size="17"><text x="90" y="145">Варшава</text><text x="350" y="145">Франкфурт</text><text x="610" y="145">Барселона</text><text x="220" y="35">LO381</text><text x="480" y="35">LH1128</text><text id="maptime" x="350" y="185"></text></g></svg>
+<small class="muted">Схематичне представлення, не географічна карта.</small>
+</div>
+</section>
+<section id="destination"><span class="tag">03 / ПУТІВНИК</span>
+<h2>Відкрий Барселону</h2>
+<div class="grid">
+<article class="card destination-card">
+<div class="visual" aria-hidden="true">♜</div>
+<div class="inside">
+<h3>Саграда Фамілія</h3>
+<p>Відома базиліка за проєктом Антоніо Гауді.</p><a href="https://sagradafamilia.org/" target="_blank" rel="noopener">Офіційний сайт ↗</a>
+</div>
+</article>
+<article class="card destination-card">
+<div class="visual" aria-hidden="true">❋</div>
+<div class="inside">
+<h3>Парк Ґуель</h3>
+<p>Архітектурний парк із мозаїками та краєвидами міста.</p><a href="https://parkguell.barcelona/" target="_blank" rel="noopener">Офіційний сайт ↗</a>
+</div>
+</article>
+<article class="card destination-card">
+<div class="visual" aria-hidden="true">♖</div>
+<div class="inside">
+<h3>Готичний квартал</h3>
+<p>Історичний центр із вузькими вулицями та середньовічною архітектурою.</p>
+</div>
+</article>
+</div>
+</section>
+<section id="demo"><span class="tag">04 / АВТОМАТИЗАЦІЯ</span>
+<h2>Демонстрація оброблення даних</h2>
+<div class="card demo-layout">
+<div>
+<h3>Симуляція розкладу</h3>
+<p>Зміни час вильоту LH1128. Час прибуття зміститься відповідно до сталої тривалості перельоту (120 хв). Це симуляція, а не зміна розкладу.</p><label>Час вильоту <input id="time" type="time" value="11:00"></label> <button id="reset">Відновити маршрут</button>
+<p id="error" role="alert">
+</p>
+</div>
+<pre id="output" style="white-space:pre-wrap;background:#0f172a;color:#dbeafe;padding:16px;border-radius:10px">
+</pre>
+</div>
+</section>
+</main>
+<footer>TravelGuide © 2026 · Навчальний прототип · Версія 2.0</footer>
+<script type="application/json" id="data">
+{
+    "date": "2026-12-15",
+    "segments": [
+        {
+            "flightNumber": "LO381",
+            "airline": "LOT Polish Airlines",
+            "departure": {
+                "airport": "WAW",
+                "time": "07:40"
+            },
+            "arrival": {
+                "airport": "FRA",
+                "time": "09:40"
+            },
+            "aircraft": "7M8"
+        },
+        {
+            "flightNumber": "LH1128",
+            "airline": "Lufthansa",
+            "departure": {
+                "airport": "FRA",
+                "time": "11:00"
+            },
+            "arrival": {
+                "airport": "BCN",
+                "time": "13:00"
+            },
+            "aircraft": "321"
+        }
+    ]
+}
+</script>
 
-:root{--ink:#10263b;--accent:#087f83}body{background:#f5f7f8;color:var(--ink)}header{background:#fff;color:var(--ink);padding:20px 6%;border-bottom:1px solid #e2e8f0}header strong{letter-spacing:-1px}nav a{color:var(--ink);font-size:14px;font-weight:650}.hero{min-height:460px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,#092b40e8,#092b4055),url('https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1800&q=85') center/cover,#164e63}.hero h1{letter-spacing:-3px;max-width:800px}.hero p{font-size:21px}.hero>div{letter-spacing:2px;font-size:12px;font-weight:700}.button,button{background:var(--accent);border-radius:8px;font-weight:650}.button:hover,button:hover{filter:brightness(.9)}main{max-width:1200px;padding:42px 24px}section{margin-bottom:68px;scroll-margin-top:20px}h2{font-size:clamp(26px,4vw,38px);letter-spacing:-1.2px;margin:8px 0}.tag{color:var(--accent);font-size:12px;letter-spacing:1.4px}.card{border:1px solid #e1e8eb;border-radius:20px;padding:26px;box-shadow:0 8px 30px #10263b08}.metric{font-size:30px;letter-spacing:-1px}#metrics .card{border-top:3px solid #087f83}#flights .card{position:relative;overflow:hidden}#flights .card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:#183d6b}#flights .card:nth-child(2):before{background:#d9a92c}.flight{padding:18px 0;border-top:1px dashed #d6e0e5;border-bottom:1px dashed #d6e0e5}.flight b{font-size:36px;letter-spacing:-1px}.flight span{font-size:13px;color:#087f83}#connection{background:#e5f3f1;border-radius:12px;padding:16px 22px;color:#075e60;font-weight:650}.timeline{display:flex;height:38px;border-radius:8px;overflow:hidden;margin:20px 0 8px}.timeline span{display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}.timeline span:nth-child(1),.timeline span:nth-child(3){background:#235779}.timeline span:nth-child(2){background:#087f83}.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:#64748b}.destination-card{overflow:hidden;padding:0}.destination-card .inside{padding:22px}.destination-card .visual{height:160px;display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,#dcebe9,#f1d8b5);color:#235779}.destination-card:nth-child(2) .visual{background:linear-gradient(135deg,#c5e0c9,#e6c899)}.destination-card:nth-child(3) .visual{background:linear-gradient(135deg,#d9c7b6,#e6e1d5)}.destination-card h3{margin-top:0}.destination-card a{color:#087f83;font-weight:650}.demo-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}#output{margin:0;font-size:14px}footer{background:#10263b} @media(max-width:650px){header{gap:10px}nav{display:flex;flex-wrap:wrap;gap:10px}nav a{margin:0}.hero{min-height:390px}.hero h1{letter-spacing:-1.5px}.demo-layout{grid-template-columns:1fr}.flight b{font-size:28px}.grid{grid-template-columns:1fr}.card{padding:20px}.destination-card{padding:0}.timeline span{font-size:10px}}
-</style><header><strong>✈ TravelGuide</strong><nav><a href="#route">Маршрут</a><a href="#map">Схема</a><a href="#destination">Барселона</a><a href="#demo">Демонстрація</a></nav></header><div class="hero"><div>ТВІЙ АВІАПУТІВНИК · 15.12.2026</div><h1>Відкрий для себе<br>Барселону</h1><p>Варшава — Франкфурт — Барселона</p><a class="button" href="#route">Переглянути маршрут ↓</a></div><main><section id="route"><span class="tag">01 / АВІАПОДОРОЖ</span><h2>Твій авіамаршрут</h2><p class="muted">Вихідні параметри з наданих даних Galileo. Не є актуальним підтвердженням бронювання.</p><div class="grid" id="metrics"></div><br><div class="grid" id="flights"></div><p id="connection"></p><div class="card"><h3>Структура часу подорожі</h3><div class="timeline" id="timeline"></div><div class="legend">Переліт LO381 · Пересадка FRA · Переліт LH1128</div></div></section><section id="map"><span class="tag">02 / ВІЗУАЛІЗАЦІЯ</span><h2>Схема маршруту</h2><div class="card"><svg viewBox="0 0 700 220" role="img" aria-label="Схема маршруту Варшава Франкфурт Барселона"><path d="M90 75 Q220 -5 350 75 Q480 -5 610 75" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 6"/><g fill="#2563eb"><circle cx="90" cy="75" r="9"/><circle cx="350" cy="75" r="9"/><circle cx="610" cy="75" r="9"/></g><g text-anchor="middle" fill="#0f172a" font-size="24" font-weight="bold"><text x="90" y="115">WAW</text><text x="350" y="115">FRA</text><text x="610" y="115">BCN</text></g><g text-anchor="middle" fill="#64748b" font-size="17"><text x="90" y="145">Варшава</text><text x="350" y="145">Франкфурт</text><text x="610" y="145">Барселона</text><text x="220" y="35">LO381</text><text x="480" y="35">LH1128</text><text id="maptime" x="350" y="185"></text></g></svg><small class="muted">Схематичне представлення, не географічна карта.</small></div></section><section id="destination"><span class="tag">03 / ПУТІВНИК</span><h2>Відкрий Барселону</h2><div class="grid"><article class="card destination-card"><div class="visual" aria-hidden="true">♜</div><div class="inside"><h3>Саграда Фамілія</h3><p>Відома базиліка за проєктом Антоніо Гауді.</p><a href="https://sagradafamilia.org/" target="_blank" rel="noopener">Офіційний сайт ↗</a></div></article><article class="card destination-card"><div class="visual" aria-hidden="true">❋</div><div class="inside"><h3>Парк Ґуель</h3><p>Архітектурний парк із мозаїками та краєвидами міста.</p><a href="https://parkguell.barcelona/" target="_blank" rel="noopener">Офіційний сайт ↗</a></div></article><article class="card destination-card"><div class="visual" aria-hidden="true">♖</div><div class="inside"><h3>Готичний квартал</h3><p>Історичний центр із вузькими вулицями та середньовічною архітектурою.</p></div></article></div></section><section id="demo"><span class="tag">04 / АВТОМАТИЗАЦІЯ</span><h2>Демонстрація оброблення даних</h2><div class="card demo-layout"><div><h3>Симуляція розкладу</h3><p>Зміни час вильоту LH1128. Час прибуття зміститься відповідно до сталої тривалості перельоту (120 хв). Це симуляція, а не зміна розкладу.</p><label>Час вильоту <input id="time" type="time" value="11:00"></label> <button id="reset">Відновити маршрут</button><p id="error" role="alert"></p></div><pre id="output" style="white-space:pre-wrap;background:#0f172a;color:#dbeafe;padding:16px;border-radius:10px"></pre></div></section></main><footer>TravelGuide © 2026 · Навчальний прототип · Версія 2.0</footer><script type="application/json" id="data">{"date":"2026-12-15","segments":[{"flightNumber":"LO381","airline":"LOT Polish Airlines","departure":{"airport":"WAW","time":"07:40"},"arrival":{"airport":"FRA","time":"09:40"},"aircraft":"7M8"},{"flightNumber":"LH1128","airline":"Lufthansa","departure":{"airport":"FRA","time":"11:00"},"arrival":{"airport":"BCN","time":"13:00"},"aircraft":"321"}]}</script><script>
-const original=JSON.parse(document.getElementById('data').textContent);const $=id=>document.getElementById(id);const minutes=t=>{if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))throw Error('Некоректний час');return Number(t.slice(0,2))*60+Number(t.slice(3))};const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');const duration=n=>`${Math.floor(n/60)} год ${n%60} хв`;function calculate(data){const s=data.segments;let flight=0,connection=0;for(let i=0;i<s.length;i++){let d=minutes(s[i].departure.time),a=minutes(s[i].arrival.time);if(a<=d)throw Error('Прибуття має бути після вильоту в межах доби');s[i].durationMinutes=a-d;flight+=a-d;if(i){if(s[i-1].arrival.airport!==s[i].departure.airport)throw Error('Маршрут не є послідовним');let c=d-minutes(s[i-1].arrival.time);if(c<0)throw Error('Виліт раніше прибуття попереднього рейсу');connection+=c}}return {flightMinutes:flight,connectionMinutes:connection,totalMinutes:flight+connection,segments:s.length}}function render(){try{const data=JSON.parse(JSON.stringify(original));const t=minutes($('time').value);if(t+120>=1440)throw Error('Демонстрація підтримує лише рейси в межах однієї доби');data.segments[1].departure.time=clock(t);data.segments[1].arrival.time=clock(t+120);const r=calculate(data);$('error').textContent='';$('metrics').innerHTML=[['Загальна тривалість',duration(r.totalMinutes)],['Час у польоті',duration(r.flightMinutes)],['Пересадка',duration(r.connectionMinutes)]].map(([k,v])=>`<div class="card"><div class="muted">${k}</div><div class="metric">${v}</div></div>`).join('');$('flights').innerHTML=data.segments.map(s=>`<article class="card"><span class="tag">${s.flightNumber}</span><h3>${s.airline}</h3><div class="flight"><div><b>${s.departure.airport}</b><br>${s.departure.time}</div><span>✈ ${duration(s.durationMinutes)}</span><div><b>${s.arrival.airport}</b><br>${s.arrival.time}</div></div><p class="muted">Тип літака: ${s.aircraft}</p></article>`).join('');$('connection').textContent='Пересадка у Франкфурті: '+duration(r.connectionMinutes);$('maptime').textContent='Пересадка: '+duration(r.connectionMinutes);$('timeline').innerHTML=[data.segments[0].durationMinutes,r.connectionMinutes,data.segments[1].durationMinutes].map(n=>`<span style="width:${100*n/r.totalMinutes}%">${n} хв</span>`).join('');$('output').textContent=JSON.stringify(r,null,2);console.log('TravelGuide',r)}catch(e){$('error').textContent=e.message;$('metrics').innerHTML='';$('flights').innerHTML='';$('connection').textContent='';$('maptime').textContent='';$('output').textContent='';$('timeline').innerHTML=''}}$('time').addEventListener('input',render);$('reset').onclick=()=>{$('time').value='11:00';render()};render();</script></html>
+<script>
+const original = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const minutes = t => { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))
+    throw Error('Некоректний час'); return Number(t.slice(0, 2)) * 60 + Number(t.slice(3)); };
+const clock = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+const duration = n => `${Math.floor(n / 60)} год ${n % 60} хв`;
+function calculate(data) { const s = data.segments; let flight = 0, connection = 0; for (let i = 0; i < s.length; i++) {
+    let d = minutes(s[i].departure.time), a = minutes(s[i].arrival.time);
+    if (a <= d)
+        throw Error('Прибуття має бути після вильоту в межах доби');
+    s[i].durationMinutes = a - d;
+    flight += a - d;
+    if (i) {
+        if (s[i - 1].arrival.airport !== s[i].departure.airport)
+            throw Error('Маршрут не є послідовним');
+        let c = d - minutes(s[i - 1].arrival.time);
+        if (c < 0)
+            throw Error('Виліт раніше прибуття попереднього рейсу');
+        connection += c;
+    }
+} return { flightMinutes: flight, connectionMinutes: connection, totalMinutes: flight + connection, segments: s.length }; }
+function render() { try {
+    const data = JSON.parse(JSON.stringify(original));
+    const t = minutes($('time').value);
+    if (t + 120 >= 1440)
+        throw Error('Демонстрація підтримує лише рейси в межах однієї доби');
+    data.segments[1].departure.time = clock(t);
+    data.segments[1].arrival.time = clock(t + 120);
+    const r = calculate(data);
+    $('error').textContent = '';
+    $('metrics').innerHTML = [['Загальна тривалість', duration(r.totalMinutes)], ['Час у польоті', duration(r.flightMinutes)], ['Пересадка', duration(r.connectionMinutes)]].map(([k, v]) => `<div class="card"><div class="muted">${k}</div><div class="metric">${v}</div></div>`).join('');
+    $('flights').innerHTML = data.segments.map(s => `<article class="card"><span class="tag">${s.flightNumber}</span><h3>${s.airline}</h3><div class="flight"><div><b>${s.departure.airport}</b><br>${s.departure.time}</div><span>✈ ${duration(s.durationMinutes)}</span><div><b>${s.arrival.airport}</b><br>${s.arrival.time}</div></div><p class="muted">Тип літака: ${s.aircraft}</p></article>`).join('');
+    $('connection').textContent = 'Пересадка у Франкфурті: ' + duration(r.connectionMinutes);
+    $('maptime').textContent = 'Пересадка: ' + duration(r.connectionMinutes);
+    $('timeline').innerHTML = [data.segments[0].durationMinutes, r.connectionMinutes, data.segments[1].durationMinutes].map(n => `<span style="width:${100 * n / r.totalMinutes}%">${n} хв</span>`).join('');
+    $('output').textContent = JSON.stringify(r, null, 2);
+    console.log('TravelGuide', r);
+}
+catch (e) {
+    $('error').textContent = e.message;
+    $('metrics').innerHTML = '';
+    $('flights').innerHTML = '';
+    $('connection').textContent = '';
+    $('maptime').textContent = '';
+    $('output').textContent = '';
+    $('timeline').innerHTML = '';
+} }
+$('time').addEventListener('input', render);
+$('reset').onclick = () => { $('time').value = '11:00'; render(); };
+render();
+</script>
+</html>
+
